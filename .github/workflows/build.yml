@@ -9,6 +9,13 @@ jobs:
         with: { distribution: temurin, java-version: '21' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '9.2.1' }
-      - run: gradle build
+      - name: Find project and build
+        run: |
+          for z in *.zip; do [ -f "$z" ] && unzip -oq "$z"; done
+          f=$(find . -name settings.gradle | head -n 1)
+          if [ -z "$f" ]; then echo "找不到 settings.gradle，目前的檔案："; find . -type f -not -path './.git/*'; exit 1; fi
+          cd "$(dirname "$f")"
+          if [ ! -d src/main/java ]; then echo "找不到 src 資料夾，目前的檔案："; find . -type f -not -path './.git/*'; exit 1; fi
+          gradle build
       - uses: actions/upload-artifact@v4
-        with: { name: survivalkit-jar, path: build/libs/*.jar }
+        with: { name: survivalkit-jar, path: '**/build/libs/*.jar' }
