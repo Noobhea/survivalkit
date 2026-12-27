@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "survivalkit",
+  "version": "1.0.0",
+  "name": "SurvivalKit (singleplayer)",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.sk.SurvivalKit"] },
+  "mixins": ["survivalkit.mixins.json"],
+  "depends": { "fabricloader": ">=0.18.1", "minecraft": "1.21.11", "fabric-api": "*", "java": ">=21" }
+}

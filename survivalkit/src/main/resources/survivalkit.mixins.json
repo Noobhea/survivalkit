@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "dev.sk.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["LocalPlayerMixin", "LivingEntityMixin", "PlayerMixin", "EntityMixin"],
+  "injectors": { "defaultRequire": 1 }
+}
